@@ -1,0 +1,7 @@
+.env
+.env.*
+node_modules/
+.gemini/
+.DS_Store
+*.log
+.subagent_recordings/

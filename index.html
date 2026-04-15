@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Servicio Integral para Camiones</title>
+    
+    <!-- Fuentes Modernas -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Roboto:wght@700;800;900&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="styles.css">
+    <script src="components.js"></script>
+</head>
+<body>
+
+    <site-header></site-header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-bg"></div>
+            <div class="hero-overlay"></div>
+            
+            <div class="hero-content">
+                <h1>Servicio Integral <br> <span class="text-gradient">Para Camiones</span></h1>
+                <p>Experiencia, responsabilidad y atención personalizada para que tu unidad esté siempre en óptimas condiciones en la ruta.</p>
+                <a href="#servicios" class="btn-primary" style="padding: 1rem 2.5rem; font-size: 1.1rem; border-radius: 8px;">Conoce nuestras soluciones</a>
+            </div>
+        </section>
+
+        <section class="intro" id="nosotros">
+            <div class="intro-content">
+                <h2 class="intro-title">Sobre Nosotros</h2>
+                <p class="intro-text">
+                    Llevamos una larga historia en la solución de problemas de camiones. El apellido <span class="highlight">LIOY</span> garantiza nuestra trayectoria, respaldados por un equipo joven dispuesto a trabajar con ahínco para resolver cualquier inconveniente con tu unidad.
+                </p>
+            </div>
+        </section>
+
+        <section class="services" id="servicios">
+            <div class="services-grid">
+                
+                <service-card icon="🔧" title="Mantenimiento de Camiones">
+                    Service general, cambio de aceite y filtros, revisión exhaustiva de frenos y suspensión, y mantenimiento preventivo integral para tu unidad.
+                </service-card>
+
+                <service-card icon="⚡" title="Diagnóstico de Scanner">
+                    Detección de fallas electrónicas, lectura de códigos de error, borrado de fallas y optimización del rendimiento de tu unidad.
+                </service-card>
+
+                <service-card icon="⚙️" title="Trabajos Metalúrgicos">
+                    Reparaciones estructurales, soldaduras especiales, refuerzos de chasis y fabricación a medida adaptada a las necesidades de tu pesados.
+                </service-card>
+
+            </div>
+        </section>
+    </main>
+
+    <site-footer></site-footer>
+
+    <!-- Micro-Animaciones -->
+    <script>
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.service-card, .intro-content').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'all 0.8s cubic-bezier(0.16, 1, 0.3, 1)';
+            observer.observe(el);
+        });
+
+        // Parallax simple
+        window.addEventListener('scroll', () => {
+            const scrollY = window.scrollY;
+            const heroBg = document.querySelector('.hero-bg');
+            if(heroBg) {
+                heroBg.style.transform = `translateY(${scrollY * 0.4}px)`;
+            }
+        });
+    </script>
+</body>
+</html>
